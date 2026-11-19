@@ -1,0 +1,31 @@
+name: ci
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: gofmt
+        run: test -z "$(gofmt -l .)" || (gofmt -l . && exit 1)
+      - run: go vet ./...
+      - name: staticcheck
+        run: go run honnef.co/go/tools/cmd/staticcheck@v0.8.2 ./...
+      - name: Tests (500 simulator seeds, pinned bug seeds, storage, server)
+        run: go test -count=1 -timeout 20m -v ./... 2>&1 | tee test.log; test ${PIPESTATUS[0]} -eq 0
+      - name: Race detector on a small seed count
+        run: RAFTQ_SEEDS=30 go test -race -count=1 -timeout 20m ./...
+      - name: Test summary
+        if: always()
+        run: grep -E '^(--- |ok |FAIL)|seeds in' test.log >> "$GITHUB_STEP_SUMMARY" || true
+      # Blocking: a reachable known vulnerability fails the build.
+      - name: Known vulnerabilities
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.7.0 ./...
+      - name: 3-node demo (kill the leader under load)
+        run: go build -o raftq ./cmd/raftq && ./raftq demo -duration 10s
