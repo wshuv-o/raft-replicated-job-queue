@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wshuv-o/raft-queue/client"
+	"github.com/wshuv-o/raft-replicated-job-queue/client"
 )
 
 type testNode struct {

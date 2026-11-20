@@ -5,7 +5,7 @@ import (
 	"math/rand/v2"
 	"testing"
 
-	"github.com/wshuv-o/raft-queue/queue"
+	"github.com/wshuv-o/raft-replicated-job-queue/queue"
 )
 
 // A register: input {write bool, v int}, output int (value read).

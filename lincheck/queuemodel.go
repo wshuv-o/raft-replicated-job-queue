@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/wshuv-o/raft-queue/queue"
+	"github.com/wshuv-o/raft-replicated-job-queue/queue"
 )
 
 // QueueModel is a sequential specification of the job queue, written

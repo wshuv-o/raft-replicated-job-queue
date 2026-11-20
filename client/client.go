@@ -13,7 +13,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/wshuv-o/raft-queue/queue"
+	"github.com/wshuv-o/raft-replicated-job-queue/queue"
 )
 
 // Client is not safe for concurrent use: one request at a time per client,

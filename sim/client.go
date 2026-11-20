@@ -3,8 +3,8 @@ package sim
 import (
 	"fmt"
 
-	"github.com/wshuv-o/raft-queue/lincheck"
-	"github.com/wshuv-o/raft-queue/queue"
+	"github.com/wshuv-o/raft-replicated-job-queue/lincheck"
+	"github.com/wshuv-o/raft-replicated-job-queue/queue"
 )
 
 // client runs one operation at a time, like a worker or producer process.

@@ -16,8 +16,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/wshuv-o/raft-queue/client"
-	"github.com/wshuv-o/raft-queue/server"
+	"github.com/wshuv-o/raft-replicated-job-queue/client"
+	"github.com/wshuv-o/raft-replicated-job-queue/server"
 )
 
 // runDemo starts three nodes, puts producers and workers on them, kills the

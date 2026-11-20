@@ -18,7 +18,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/wshuv-o/raft-queue/server"
+	"github.com/wshuv-o/raft-replicated-job-queue/server"
 )
 
 func main() {

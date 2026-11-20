@@ -1,4 +1,4 @@
-# raft-queue
+# raft-replicated-job-queue
 
 **A replicated job queue for AI agent runs, on Raft written from scratch in Go. A deterministic simulator kills, partitions and duplicates messages to it across thousands of seeds, and catches each of 8 deliberately injected bugs from its seed.**
 

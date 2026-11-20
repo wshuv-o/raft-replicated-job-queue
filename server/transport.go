@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/wshuv-o/raft-queue/raft"
+	"github.com/wshuv-o/raft-replicated-job-queue/raft"
 )
 
 // transport sends Raft messages to peers over HTTP, one goroutine and one

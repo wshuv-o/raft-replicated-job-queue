@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/wshuv-o/raft-queue/client"
+	"github.com/wshuv-o/raft-replicated-job-queue/client"
 )
 
 // runCanary is the black-box probe behind the job-loss SLO (docs/slo.md).

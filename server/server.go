@@ -17,8 +17,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/wshuv-o/raft-queue/queue"
-	"github.com/wshuv-o/raft-queue/raft"
+	"github.com/wshuv-o/raft-replicated-job-queue/queue"
+	"github.com/wshuv-o/raft-replicated-job-queue/raft"
 )
 
 // Config for one replica.
