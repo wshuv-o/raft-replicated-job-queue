@@ -2,7 +2,7 @@
 
 **A replicated job queue for AI agent runs, on Raft written from scratch in Go. A deterministic simulator kills, partitions and duplicates messages to it across thousands of seeds, and catches each of 8 deliberately injected bugs from its seed.**
 
-[governed-agents](../governed-agents) runs agents from a Postgres queue: workers claim runs with `FOR UPDATE SKIP LOCKED`, hold a lease, and dead-letter a run after 3 attempts. That queue is exactly as available as one Postgres primary. This repo is the same idea without the single primary. Three replicas agree on every enqueue, lease and ack through Raft, and any one of them can die without losing an acknowledged job.
+[governed-agents](https://github.com/wshuv-o/governed-agents) runs agents from a Postgres queue: workers claim runs with `FOR UPDATE SKIP LOCKED`, hold a lease, and dead-letter a run after 3 attempts. That queue is exactly as available as one Postgres primary. This repo is the same idea without the single primary. Three replicas agree on every enqueue, lease and ack through Raft, and any one of them can die without losing an acknowledged job.
 
 The queue is the easy part. The point of the repo is the evidence that it's correct:
 - **a simulator** that runs the real Raft and queue code against a network that drops, delays, duplicates and reorders messages, plus partitions and crashes that keep only what was fsync'd, all driven by one seed;
